@@ -1,0 +1,11 @@
+{
+  "name": "ilya-anastasia-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Свадебное приглашение с анкетой гостей и выгрузкой ответов в Excel",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "shots": "node scripts/cdp-shots.mjs"
+  }
+}
