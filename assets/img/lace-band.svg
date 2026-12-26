@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="56" viewBox="0 0 600 56" preserveAspectRatio="none" fill="none">
+  <defs>
+    <mask id="holes">
+      <rect width="600" height="56" fill="#fff"/>
+      <g fill="#000">
+      <circle cx="12" cy="43" r="2.2"/>
+      <circle cx="37" cy="43" r="2.2"/>
+      <circle cx="62" cy="43" r="2.2"/>
+      <circle cx="87" cy="43" r="2.2"/>
+      <circle cx="112" cy="43" r="2.2"/>
+      <circle cx="137" cy="43" r="2.2"/>
+      <circle cx="162" cy="43" r="2.2"/>
+      <circle cx="187" cy="43" r="2.2"/>
+      <circle cx="212" cy="43" r="2.2"/>
+      <circle cx="237" cy="43" r="2.2"/>
+      <circle cx="262" cy="43" r="2.2"/>
+      <circle cx="287" cy="43" r="2.2"/>
+      <circle cx="312" cy="43" r="2.2"/>
+      <circle cx="337" cy="43" r="2.2"/>
+      <circle cx="362" cy="43" r="2.2"/>
+      <circle cx="387" cy="43" r="2.2"/>
+      <circle cx="412" cy="43" r="2.2"/>
+      <circle cx="437" cy="43" r="2.2"/>
+      <circle cx="462" cy="43" r="2.2"/>
+      <circle cx="487" cy="43" r="2.2"/>
+      <circle cx="512" cy="43" r="2.2"/>
+      <circle cx="537" cy="43" r="2.2"/>
+      <circle cx="562" cy="43" r="2.2"/>
+      <circle cx="587" cy="43" r="2.2"/>
+      </g>
+    </mask>
+    <linearGradient id="lace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="1" stop-color="#f2f7f8"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#holes)">
+    <path d="M0 24 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 L600 50 L0 50 Z" fill="url(#lace)" opacity=".97"/>
+    <path d="M0 28 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0 a 12.5 12.5 0 0 1 25 0" stroke="#b9cfda" stroke-width=".8" opacity=".65"/>
+    <path d="M0 47 H600" stroke="#c3d6df" stroke-width=".7" opacity=".5"/>
+  </g>
+  <g fill="#8FB0C2">
+      <circle cx="12" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="37" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="62" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="87" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="112" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="137" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="162" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="187" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="212" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="237" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="262" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="287" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="312" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="337" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="362" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="387" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="412" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="437" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="462" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="487" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="512" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="537" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="562" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+      <circle cx="587" cy="29" r="1.1" fill="#8FB0C2" opacity=".55"/>
+  </g>
+</svg>
