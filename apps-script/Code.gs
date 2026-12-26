@@ -595,9 +595,22 @@ function showToken() {
 }
 
 function addDrinkColumns() {
-  getSheet_();
+  var sheet = getSheet_();
+  backfillDrinkColumns_(sheet);
   try {
     SpreadsheetApp.getActive().toast('Колонки напитков готовы', 'Свадьба', 8);
+  } catch (error) {
+    /* всплывающее окно недоступно */
+  }
+}
+
+function syncDrinkColumns() {
+  var sheet = getExistingSheet_();
+  if (!sheet) throw new Error('Таблица ещё не создана. Запустите setup.');
+  ensureSheet_(sheet);
+  backfillDrinkColumns_(sheet);
+  try {
+    SpreadsheetApp.getActive().toast('Колонки напитков заполнены из столбца «Напитки»', 'Свадьба', 8);
   } catch (error) {
     /* всплывающее окно недоступно */
   }
@@ -609,9 +622,19 @@ function onOpen() {
       .createMenu('Свадьба')
       .addItem('Настроить таблицу', 'setup')
       .addItem('Добавить колонки напитков', 'addDrinkColumns')
+      .addItem('Заполнить колонки напитков', 'syncDrinkColumns')
       .addItem('Показать пароль админки', 'showToken')
       .addToUi();
   } catch (error) {
     /* не критично */
+  }
+  try {
+    var sheet = getExistingSheet_();
+    if (sheet) {
+      ensureSheet_(sheet);
+      backfillDrinkColumns_(sheet);
+    }
+  } catch (error) {
+    /* при отсутствии прав или привязки — не мешаем открытию */
   }
 }
