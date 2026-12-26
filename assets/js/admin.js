@@ -24,6 +24,7 @@
   const DEMO = params.get("demo") === "1" || (!CFG.apiUrl && !API_OVERRIDE);
   const TOKEN_KEY = "wedding.adminToken";
   const DEMO_KEY = "wedding.demoResponses";
+  const DRINKS = ["Шампанское", "Белое вино", "Красное вино", "Коньяк", "Водка", "Безалкогольные"];
 
   const state = {
     rows: [],
@@ -86,6 +87,17 @@
     if (value === "car") return "На машине";
     if (value === "no") return "Не нужен";
     return "—";
+  }
+
+  function drinkList(value) {
+    return String(value || "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+
+  function hasDrink(row, drink) {
+    return drinkList(row.drinks).indexOf(drink) !== -1;
   }
 
   function attendanceLabel(value) {
@@ -422,9 +434,12 @@
     }
 
     tbody.innerHTML = state.visible.map((row, index) => {
-      const drinks = row.drinks || "—";
       const food = row.food || "—";
       const message = row.message || "—";
+      const drinkCells = DRINKS.map((drink) => {
+        const has = hasDrink(row, drink);
+        return `<td class="drink-cell${has ? "" : " is-empty"}">${has ? "✓" : "—"}</td>`;
+      }).join("");
       return `
         <tr tabindex="0" data-index="${index}" aria-label="Открыть карточку ${escapeHtml(row.name)}">
           <td>
@@ -436,7 +451,7 @@
             ${row.visit ? `<span class="guest-format">${escapeHtml(visitLabel(row.visit))}</span>` : ""}
           </td>
           <td>${row.attendance === "yes" ? escapeHtml(row.guests) : "—"}</td>
-          <td><span class="cell-clip" title="${escapeHtml(drinks)}">${escapeHtml(drinks)}</span></td>
+          ${drinkCells}
           <td>${escapeHtml(transferLabel(row.transfer, row.attendance))}</td>
           <td><span class="cell-clip" title="${escapeHtml(food)}">${escapeHtml(food)}</span></td>
           <td><span class="cell-clip" title="${escapeHtml(message)}">${escapeHtml(message)}</span></td>
@@ -522,8 +537,24 @@
       : `Обновлено в ${time} · ${state.rows.length} ${plural(state.rows.length, ["ответ", "ответа", "ответов"])}`;
   }
 
+  function renderDrinkTotals() {
+    const root = $("#drinkTotals");
+    if (!root) return;
+    if (!state.rows.length) {
+      root.hidden = true;
+      root.innerHTML = "";
+      return;
+    }
+    root.hidden = false;
+    root.innerHTML = `<span class="drink-totals__title">Напитки</span>` + DRINKS.map((drink) => {
+      const count = state.rows.filter((row) => hasDrink(row, drink)).length;
+      return `<span class="drink-totals__item" title="Сколько гостей выбрали этот напиток">${escapeHtml(drink)} <strong>${count}</strong></span>`;
+    }).join("");
+  }
+
   function render() {
     renderStats();
+    renderDrinkTotals();
     renderTable();
     updateMeta();
   }
@@ -653,6 +684,7 @@
     "Гостей",
     "С кем",
     "Напитки",
+    ...DRINKS,
     "Питание / аллергии",
     "Трансфер",
     "Песня",
@@ -673,6 +705,7 @@
         row.attendance === "yes" ? row.guests : 0,
         row.companions,
         row.drinks,
+        ...DRINKS.map((drink) => (hasDrink(row, drink) ? 1 : 0)),
         row.food,
         transferLabel(row.transfer, row.attendance),
         row.song,
@@ -723,8 +756,8 @@
       const worksheet = XLSX.utils.aoa_to_sheet(matrix);
       worksheet["!cols"] = [
         { wch: 20 }, { wch: 24 }, { wch: 13 }, { wch: 15 }, { wch: 9 }, { wch: 24 },
-        { wch: 28 }, { wch: 28 }, { wch: 16 }, { wch: 26 }, { wch: 46 },
-        { wch: 32 }, { wch: 20 }
+        { wch: 28 }, { wch: 13 }, { wch: 13 }, { wch: 13 }, { wch: 13 }, { wch: 13 }, { wch: 15 },
+        { wch: 28 }, { wch: 16 }, { wch: 26 }, { wch: 46 }, { wch: 32 }, { wch: 20 }
       ];
       worksheet["!freeze"] = { xSplit: 2, ySplit: 1 };
       const workbook = XLSX.utils.book_new();

@@ -18,6 +18,15 @@
  */
 
 var SHEET_NAME = 'Ответы';
+var DRINK_HEADERS = [
+  'Шампанское',
+  'Белое вино',
+  'Красное вино',
+  'Коньяк',
+  'Водка',
+  'Безалкогольные'
+];
+
 var HEADERS = [
   'ID',
   'Дата и время',
@@ -35,7 +44,7 @@ var HEADERS = [
   'Submission ID',
   'Обновлено',
   'Формат'
-];
+].concat(DRINK_HEADERS);
 
 var COLS = {
   id: 1,
@@ -53,7 +62,13 @@ var COLS = {
   clientId: 13,
   submissionId: 14,
   updated: 15,
-  visit: 16
+  visit: 16,
+  champagne: 17,
+  whiteWine: 18,
+  redWine: 19,
+  cognac: 20,
+  vodka: 21,
+  soft: 22
 };
 
 /* --------------------------------------------------------------------------
@@ -193,7 +208,7 @@ function submit_(data) {
       submissionId,
       now,
       visitLabel_(visit)
-    ];
+    ].concat(drinkFlags_(drinks));
 
     if (row) {
       sheet.getRange(row, 1, 1, HEADERS.length).setValues([values]);
@@ -218,7 +233,7 @@ function submit_(data) {
 
 function cleanDrinks_(drinks) {
   if (!Array.isArray(drinks)) return [];
-  var allowed = ['Шампанское', 'Белое вино', 'Красное вино', 'Виски', 'Коньяк', 'Водка', 'Безалкогольные'];
+  var allowed = DRINK_HEADERS.concat(['Виски']);
   var seen = {};
   var out = [];
   drinks.forEach(function (item) {
@@ -229,6 +244,12 @@ function cleanDrinks_(drinks) {
     }
   });
   return out;
+}
+
+function drinkFlags_(drinks) {
+  return DRINK_HEADERS.map(function (label) {
+    return drinks.indexOf(label) === -1 ? 0 : 1;
+  });
 }
 
 function cleanTransfer_(value) {
@@ -470,6 +491,9 @@ function ensureSheet_(sheet) {
     sheet.setColumnWidth(14, 260);
     sheet.setColumnWidth(15, 140);
     sheet.setColumnWidth(16, 160);
+    for (var d = 0; d < DRINK_HEADERS.length; d++) {
+      sheet.setColumnWidth(COLS.champagne + d, 125);
+    }
 
     try {
       sheet.getRange(2, 1, Math.max(sheet.getMaxRows() - 1, 1), HEADERS.length)
@@ -491,8 +515,40 @@ function ensureSheet_(sheet) {
         .setHorizontalAlignment('center');
       sheet.setColumnWidth(COLS.visit, 160);
     }
+
+    var addedDrinkColumns = false;
+    DRINK_HEADERS.forEach(function (label, index) {
+      var col = COLS.champagne + index;
+      if (String(headerValues[col - 1] || '').trim() !== label) {
+        sheet.getRange(1, col, 1, 1)
+          .setValue(label)
+          .setBackground('#5f8ba1')
+          .setFontColor('#ffffff')
+          .setFontWeight('bold')
+          .setFontSize(10)
+          .setHorizontalAlignment('center');
+        sheet.setColumnWidth(col, 125);
+        addedDrinkColumns = true;
+      }
+    });
+    if (addedDrinkColumns) backfillDrinkColumns_(sheet);
+
     sheet.setFrozenRows(1);
   }
+}
+
+function backfillDrinkColumns_(sheet) {
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 2) return;
+
+  var summary = sheet.getRange(2, COLS.drinks, lastRow - 1, 1).getValues();
+  var flags = summary.map(function (row) {
+    var selected = String(row[0] || '').split(',').map(function (item) { return item.trim(); });
+    return drinkFlags_(selected);
+  });
+  if (!flags.length) return;
+
+  sheet.getRange(2, COLS.champagne, flags.length, DRINK_HEADERS.length).setValues(flags);
 }
 
 /* --------------------------------------------------------------------------

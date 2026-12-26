@@ -344,7 +344,37 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 10px;
-  margin-bottom: 26px;
+  margin-bottom: 16px;
+}
+.drink-totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border: 1px solid rgba(95, 139, 161, .2);
+  background: rgba(255, 253, 248, .72);
+}
+.drink-totals__title {
+  margin-right: 4px;
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.drink-totals__item {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--ink-2);
+}
+.drink-totals__item strong {
+  margin-left: 4px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--blue-700);
 }
 .stat {
   padding: 18px 18px 16px;
@@ -437,7 +467,7 @@ a { color: inherit; }
 .rsvp-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 900px;
+  min-width: 1240px;
   text-align: left;
 }
 .rsvp-table th {
@@ -465,6 +495,21 @@ a { color: inherit; }
 .rsvp-table tbody tr:hover { background: rgba(228, 238, 243, .38); }
 .rsvp-table tbody tr:focus-visible { outline: 2px solid var(--blue-600); outline-offset: -2px; }
 .rsvp-table tbody tr:last-child td { border-bottom: 0; }
+.rsvp-table th.drink-col,
+.rsvp-table td.drink-cell {
+  padding-inline: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+.rsvp-table td.drink-cell {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--blue-700);
+}
+.rsvp-table td.drink-cell.is-empty {
+  color: var(--muted);
+  opacity: .45;
+}
 .guest-name {
   display: block;
   font-family: var(--font-serif);

@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f8f4ec">
   <title>Анкеты гостей — Илья и Анастасия</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/fonts.css?v=20261206-8">
-  <link rel="stylesheet" href="assets/css/admin.css?v=20261206-8">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=20261226-2">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261226-2">
 </head>
 <body class="admin-body">
 
@@ -91,6 +91,8 @@
 
       <div class="stats" id="stats" aria-label="Сводка по ответам"></div>
 
+      <div class="drink-totals" id="drinkTotals" aria-label="Количество выбранных напитков" hidden></div>
+
       <div class="toolbar">
         <label class="search" for="searchInput">
           <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
@@ -122,7 +124,12 @@
                 <th scope="col">Гость</th>
                 <th scope="col">Ответ</th>
                 <th scope="col">Гостей</th>
-                <th scope="col">Напитки</th>
+                <th scope="col" class="drink-col">Шампанское</th>
+                <th scope="col" class="drink-col">Белое вино</th>
+                <th scope="col" class="drink-col">Красное вино</th>
+                <th scope="col" class="drink-col">Коньяк</th>
+                <th scope="col" class="drink-col">Водка</th>
+                <th scope="col" class="drink-col" title="Безалкогольные">Б/а</th>
                 <th scope="col">Трансфер</th>
                 <th scope="col">Питание</th>
                 <th scope="col">Пожелание</th>
@@ -156,8 +163,8 @@
     </div>
   </dialog>
 
-  <script src="assets/js/config.js?v=20261206-8"></script>
-  <script src="assets/vendor/xlsx.full.min.js?v=20261206-8"></script>
-  <script src="assets/js/admin.js?v=20261206-8"></script>
+  <script src="assets/js/config.js?v=20261226-2"></script>
+  <script src="assets/vendor/xlsx.full.min.js?v=20261226-2"></script>
+  <script src="assets/js/admin.js?v=20261226-2"></script>
 </body>
 </html>

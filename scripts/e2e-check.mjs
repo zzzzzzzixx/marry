@@ -243,12 +243,35 @@ async function main() {
     check("Admin table shows the response", adminState.rows === 1, String(adminState.rows));
     check("Admin shows attendance format", adminState.format === "Только ЗАГС", String(adminState.format));
     check("Admin counts ceremony as not attending", adminState.badge === "Не сможет", String(adminState.badge));
+    const drinkHeaders = JSON.parse(await evaluate(`JSON.stringify(Array.from(document.querySelectorAll("#rsvpTable thead th")).map((th) => th.textContent.trim()))`));
+    const drinkCells = await evaluate(`document.querySelectorAll("#tableBody tr:first-child td.drink-cell").length`);
+    check(
+      "Admin has separate drink columns",
+      ["Шампанское", "Белое вино", "Красное вино", "Коньяк", "Водка", "Б/а"].every((label) => drinkHeaders.includes(label)) && Number(drinkCells) === 6,
+      JSON.stringify({ headers: drinkHeaders, cells: drinkCells })
+    );
     check("SheetJS is loaded", await evaluate("Boolean(window.XLSX && XLSX.utils && XLSX.writeFile)"));
     await shot("e2e-admin.png");
 
     await evaluate(`document.querySelector("#tableBody tr")?.click()`);
     await sleep(400);
     await shot("e2e-admin-dialog.png");
+
+    await navigate(`${BASE}/admin.html?demo=1`);
+    await sleep(1800);
+    const demoDrinks = JSON.parse(await evaluate(`JSON.stringify({
+      totalsHidden: document.getElementById("drinkTotals").hidden,
+      totals: document.getElementById("drinkTotals").textContent,
+      cells: document.querySelectorAll("#tableBody tr:first-child td.drink-cell").length
+    })`));
+    check(
+      "Admin drink totals show counts",
+      demoDrinks.totalsHidden === false &&
+        demoDrinks.totals.indexOf("Шампанское") !== -1 &&
+        demoDrinks.totals.indexOf("Белое вино") !== -1 &&
+        demoDrinks.cells === 6,
+      JSON.stringify(demoDrinks)
+    );
   } finally {
     try { socket?.close(); } catch (error) { /* ignore */ }
     chrome.kill();

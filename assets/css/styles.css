@@ -1529,6 +1529,48 @@ body[data-state="open"] .site { opacity: 1; visibility: visible; }
 .dress__note p { font-family: var(--font-serif); font-size: 16px; font-style: italic; line-height: 1.5; color: var(--ink-2); }
 
 /* =========================================================================
+   БУКЕТЫ
+   ========================================================================= */
+.bouquets {
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 84% 42%, rgba(255, 253, 248, .72), transparent 48%),
+    linear-gradient(180deg, var(--blue-50), var(--blue-100));
+}
+.bouquets::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background: url("../img/lace-band.svg") repeat-x center top / 480px 32px;
+  opacity: .42;
+  pointer-events: none;
+}
+.bouquets__grid {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: clamp(36px, 7vw, 96px);
+  align-items: center;
+}
+.bouquets__text { max-width: 600px; }
+.bouquets__text p { margin-top: 16px; color: var(--ink-2); }
+.bouquets__text .lead { color: var(--ink); }
+.bouquets__image {
+  justify-self: center;
+  width: min(100%, 430px);
+  margin: 0;
+}
+.bouquets__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+/* =========================================================================
    ГОСТЯМ
    ========================================================================= */
 .stay { background: var(--paper-deep); }
@@ -2009,6 +2051,8 @@ body[data-state="open"] .site { opacity: 1; visibility: visible; }
   .invitation__text { max-width: 620px; }
   .collage { width: min(560px, 100%); margin-inline: auto; min-height: 640px; }
   .dress__grid { grid-template-columns: 1fr; gap: 44px; }
+  .bouquets__grid { grid-template-columns: 1fr; gap: 48px; }
+  .bouquets__text { max-width: 640px; }
   .details__postcard { grid-template-columns: minmax(220px, 300px) 1fr; gap: 40px; }
   .stay__grid { grid-template-columns: 1fr 1fr; }
   .stay__grid .info-card:last-child { grid-column: 1 / -1; }

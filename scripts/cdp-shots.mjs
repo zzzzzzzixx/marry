@@ -194,7 +194,7 @@ async function main() {
     await navigate(`${BASE}/?open=1&name=${encodeURIComponent("Анна Иванова")}`);
     await primePage();
     await sectionShot("hero", "sec-hero.png");
-    for (const id of ["invitation", "details", "timeline", "dress", "rsvp"]) {
+    for (const id of ["invitation", "details", "timeline", "dress", "bouquets", "rsvp"]) {
       await sectionShot(id, `sec-${id}.png`);
     }
     await evaluate(`document.querySelector(".postcard")?.scrollIntoView({ block: "center" })`);
@@ -207,7 +207,7 @@ async function main() {
     await viewport(390, 844, true);
     await navigate(`${BASE}/?open=1&name=${encodeURIComponent("Анна Иванова")}`);
     await primePage();
-    for (const id of ["hero", "invitation", "details", "timeline", "dress", "rsvp"]) {
+    for (const id of ["hero", "invitation", "details", "timeline", "dress", "bouquets", "rsvp"]) {
       await sectionShot(id, `mob-${id}.png`);
     }
     await fullShot("site-mobile-full.png");
