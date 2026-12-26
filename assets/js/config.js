@@ -34,7 +34,7 @@ window.WEDDING_CONFIG = {
   // URL веб-приложения Google Apps Script (см. README, шаг 4).
   // Пока поле пустое, форма работает в демо-режиме и сохраняет ответы
   // только в браузере — это удобно для проверки вёрстки.
-  apiUrl: "https://script.google.com/macros/s/AKfycby6uODxx97zD8-a6sUMpHhVdoSrR701OpSaD_6PXXZOpXK0VwCYLKUCSb5XsGIm4RyRww/exec",
+  apiUrl: "https://script.google.com/macros/s/AKfycbypLzHhHEsEVhlQ-vTGunc-jHTwSwBhYiSbFo2cDpSTsqkcbFe-B7DCjRI0Yf5kBoxi_g/exec",
 
   // Необязательно: ссылка на Google Таблицу для админ-панели.
   sheetUrl: "https://docs.google.com/spreadsheets/d/1evTlRM6aKGlsAgJeptFZ3fp5BozWrWN3iDUn7pdS1VA/edit?gid=1006660949#gid=1006660949",
