@@ -1679,6 +1679,25 @@ body[data-state="open"] .site { opacity: 1; visibility: visible; }
 .rsvp__head strong { font-weight: 500; color: var(--blue-800); }
 
 .rsvp__form { position: relative; }
+.rsvp__guest {
+  margin: 0 0 24px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .17em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rsvp__guest strong {
+  margin-left: 8px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

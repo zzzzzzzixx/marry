@@ -67,8 +67,16 @@
 
   function nameError(value) {
     const name = cleanName(value);
-    if (name.length < 3) return "Пожалуйста, напишите имя и фамилию.";
-    if (!/[A-Za-zА-Яа-яЁё]/.test(name)) return "Имя должно содержать буквы.";
+    if (!name) return "Укажите имя и фамилию.";
+    const parts = name.split(" ");
+    const validPart = /^[A-Za-zА-Яа-яЁё]+(?:[-'’][A-Za-zА-Яа-яЁё]+)*$/;
+    if (!parts.every((part) => validPart.test(part))) {
+      return "Имя и фамилия должны состоять из букв (допустимы дефис и апостроф).";
+    }
+    const fullParts = parts.filter((part) => part.replace(/[^A-Za-zА-Яа-яЁё]/g, "").length >= 2);
+    if (fullParts.length < 2) {
+      return "Укажите имя и фамилию — одного имени или одной фамилии недостаточно.";
+    }
     return "";
   }
 
@@ -183,10 +191,8 @@
       chip.textContent = label;
       chip.title = label;
     }
-    const rsvpName = $("#rsvpName");
-    if (rsvpName && !rsvpName.value.trim() && state.guestName) {
-      rsvpName.value = state.guestName;
-    }
+    const rsvpGuest = $("#rsvpGuestName");
+    if (rsvpGuest) rsvpGuest.textContent = label;
   }
 
   function setGateError(message) {
@@ -580,7 +586,6 @@
   /* анкета                                                              */
   /* ------------------------------------------------------------------ */
   const rsvpForm = $("#rsvpForm");
-  const rsvpName = $("#rsvpName");
   const attendingFields = $("#attendingFields");
   const companionsField = $("#companionsField");
   const guestsSelect = $("#guests");
@@ -676,14 +681,8 @@
   function validateRsvp() {
     if (!rsvpForm) return false;
     let firstInvalid = null;
-    ["name", "attendance", "companions", "consent"].forEach((key) => clearFieldError(key));
+    ["attendance", "companions", "consent"].forEach((key) => clearFieldError(key));
     if (rsvpError) rsvpError.textContent = "";
-
-    const error = nameError(rsvpName ? rsvpName.value : "");
-    if (error) {
-      setFieldError("name", error);
-      firstInvalid = firstInvalid || rsvpName;
-    }
 
     const attendance = selectedAttendance();
     if (!attendance) {
@@ -721,7 +720,7 @@
       action: "submit",
       submissionId: uuid(),
       clientId: getClientId(),
-      name: cleanName(rsvpName ? rsvpName.value : state.guestName),
+      name: cleanName(state.guestName),
       attendance: attendance,
       visit: visit === "ceremony" ? "ceremony" : (attending ? visit : ""),
       guests: guests,
@@ -740,7 +739,6 @@
 
   function fillForm(payload) {
     if (!payload || !rsvpForm) return;
-    if (rsvpName) rsvpName.value = payload.name || state.guestName || "";
 
     const visit = payload.visit || (payload.attendance === "no" ? "no" : "full");
     let radio = findAttendanceRadio(visit);
@@ -892,7 +890,7 @@
     if (saved && saved.name) {
       state.guestName = state.guestName || saved.name;
     }
-    if (state.guestName && rsvpName && !rsvpName.value) rsvpName.value = state.guestName;
+    updateGuestUI();
     if (saved) fillForm(saved);
 
     syncAttendance();
@@ -914,11 +912,6 @@
       });
     }
 
-    if (rsvpName) {
-      rsvpName.addEventListener("input", () => {
-        if (rsvpName.classList.contains("is-invalid")) clearFieldError("name");
-      });
-    }
     if (consentInput) {
       consentInput.addEventListener("change", () => clearFieldError("consent"));
     }

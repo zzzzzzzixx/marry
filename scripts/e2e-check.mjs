@@ -121,6 +121,22 @@ async function main() {
     // 1. Конверт-вход
     await navigate(`${BASE}/#details`);
     await evaluate(`(() => {
+      document.getElementById("guestName").value = "Иван";
+      document.getElementById("gateForm").requestSubmit();
+      return true;
+    })()`);
+    await sleep(300);
+    const invalidGate = JSON.parse(await evaluate(`JSON.stringify({
+      state: document.body.dataset.state,
+      error: document.getElementById("gateError").textContent
+    })`));
+    check(
+      "Gate requires both first name and surname",
+      invalidGate.state === "locked" && /имя и фамилию/i.test(invalidGate.error),
+      JSON.stringify(invalidGate)
+    );
+
+    await evaluate(`(() => {
       document.getElementById("guestName").value = "Тест Тестов";
       document.getElementById("gateForm").requestSubmit();
       return true;
@@ -141,6 +157,15 @@ async function main() {
 
     const initialState = JSON.parse(await evaluate("JSON.stringify(window.weddingApp.state())"));
     check("API override is active (not demo)", initialState.demo === false, JSON.stringify(initialState));
+    const rsvpNameState = JSON.parse(await evaluate(`JSON.stringify({
+      hasInput: Boolean(document.getElementById("rsvpName")),
+      guest: document.getElementById("rsvpGuestName")?.textContent || ""
+    })`));
+    check(
+      "RSVP uses the name from the envelope",
+      rsvpNameState.hasInput === false && rsvpNameState.guest === "Тест Тестов",
+      JSON.stringify(rsvpNameState)
+    );
 
     // Проверяем «только в ЗАГСе»: и нормальную разметку, и старую (value="no").
     const ceremonyState = JSON.parse(await evaluate(`(() => {
@@ -163,7 +188,6 @@ async function main() {
 
     await evaluate(`(() => {
       const form = document.getElementById("rsvpForm");
-      document.getElementById("rsvpName").value = "Тест Тестов";
       document.getElementById("consent").checked = true;
       const choice = document.querySelector('input[name="attendance"][value="buffet"]');
       choice.checked = true;

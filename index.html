@@ -12,8 +12,8 @@
   <meta property="og:description" content="Мы женимся и будем счастливы разделить этот день с вами.">
   <meta property="og:image" content="assets/img/og.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/fonts.css?v=20261226-3">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261226-3">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=20261227-1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261227-1">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-state="locked">
@@ -151,7 +151,7 @@
           </button>
         </div>
         <p class="form-error" id="gateError" role="alert" aria-live="polite"></p>
-        <p class="gate__privacy">Имя нужно только для вашей анкеты гостя.</p>
+        <p class="gate__privacy">Нужны и имя, и фамилия — они понадобятся только для вашей анкеты гостя.</p>
       </form>
     </div>
     <p class="gate__footer">С любовью, <span data-bind="couple.names">Илья и Анастасия</span></p>
@@ -425,13 +425,8 @@
             </header>
 
             <form class="rsvp__form" id="rsvpForm" novalidate>
+              <p class="rsvp__guest">Анкета от <strong id="rsvpGuestName">Гость</strong></p>
               <div class="form-grid">
-                <div class="field field--full">
-                  <label class="field-label" for="rsvpName">Ваши имя и фамилия <span class="req">*</span></label>
-                  <input class="input" id="rsvpName" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Имя и фамилия" required>
-                  <p class="field-error" data-error-for="name"></p>
-                </div>
-
                 <fieldset class="field field--full attendance">
                   <legend class="field-label">Сможете ли Вы присоединиться к нашему празднику? <span class="req">*</span></legend>
                   <div class="choice-cards">
@@ -575,7 +570,7 @@
     </style>
   </noscript>
 
-  <script src="assets/js/config.js?v=20261226-3"></script>
-  <script src="assets/js/main.js?v=20261226-3"></script>
+  <script src="assets/js/config.js?v=20261227-1"></script>
+  <script src="assets/js/main.js?v=20261227-1"></script>
 </body>
 </html>

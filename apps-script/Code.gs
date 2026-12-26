@@ -160,6 +160,9 @@ function submit_(data) {
     var displayName = cleanName_(data.name);
     if (displayName.length < 2) throw new Error('Укажите имя и фамилию');
     if (displayName.length > 120) displayName = displayName.slice(0, 120);
+    if (!hasFullName_(displayName)) {
+      throw new Error('Укажите имя и фамилию — одного имени или одной фамилии недостаточно.');
+    }
 
     var attendance = data.attendance === 'yes' ? 'yes' : data.attendance === 'no' ? 'no' : '';
     if (!attendance) throw new Error('Не указано присутствие');
@@ -289,6 +292,17 @@ function safeText_(value, maxLength) {
 
 function cleanName_(value) {
   return safeText_(value, 120);
+}
+
+function hasFullName_(value) {
+  var parts = String(value || '').trim().split(' ');
+  var fullParts = 0;
+  for (var i = 0; i < parts.length; i++) {
+    var part = parts[i];
+    if (!/^[A-Za-zА-Яа-яЁё]+(?:[-'’][A-Za-zА-Яа-яЁё]+)*$/.test(part)) return false;
+    if (part.replace(/[^A-Za-zА-Яа-яЁё]/g, '').length >= 2) fullParts++;
+  }
+  return fullParts >= 2;
 }
 
 /**

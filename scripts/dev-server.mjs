@@ -72,6 +72,13 @@ function normalizeName(value) {
     .toLowerCase();
 }
 
+function hasFullName(value) {
+  const parts = cleanText(value, 120).split(" ");
+  const validPart = /^[A-Za-zА-Яа-яЁё]+(?:[-'’][A-Za-zА-Яа-яЁё]+)*$/;
+  if (parts.length < 2 || !parts.every((part) => validPart.test(part))) return false;
+  return parts.filter((part) => part.replace(/[^A-Za-zА-Яа-яЁё]/g, "").length >= 2).length >= 2;
+}
+
 function cleanText(value, max = 1000) {
   return String(value == null ? "" : value)
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
@@ -215,6 +222,10 @@ async function handleApi(req, res) {
     const attendance = data.attendance === "yes" ? "yes" : data.attendance === "no" ? "no" : "";
     if (name.length < 2) {
       json(res, { ok: false, error: "Укажите имя" }, 400);
+      return;
+    }
+    if (!hasFullName(name)) {
+      json(res, { ok: false, error: "Укажите имя и фамилию — одного имени или одной фамилии недостаточно." }, 400);
       return;
     }
     if (!attendance) {
